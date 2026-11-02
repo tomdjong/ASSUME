@@ -12,6 +12,15 @@
     .talk-abstract > summary::-webkit-details-marker {
       display: none;
     }
+    .talk-abstract > summary::after {
+      content: " (abstract +)";
+      font-size: 0.85em;
+      font-style: normal;
+      white-space: nowrap;
+    }
+    .talk-abstract[open] > summary::after {
+      content: " (abstract −)";
+    }
     .talk-abstract > .abstract-content {
       margin: 0.6em 0 1em 1em;
       padding-left: 1em;
