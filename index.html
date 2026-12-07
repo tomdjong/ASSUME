@@ -5,11 +5,13 @@
   <meta charset="utf-8"/>
   <link rel="stylesheet" href="style.css">
   <style>
-    .talk-abstract > summary {
+    .talk-abstract > summary,
+    .past-meetings > summary {
       cursor: pointer;
       list-style: none;
     }
-    .talk-abstract > summary::-webkit-details-marker {
+    .talk-abstract > summary::-webkit-details-marker,
+    .past-meetings > summary::-webkit-details-marker {
       display: none;
     }
     .talk-abstract > summary::after {
@@ -28,6 +30,19 @@
     }
     .talk-abstract > .abstract-content > p {
       margin: 0.7em 0;
+    }
+    .past-meetings {
+      margin: 1.5em 0;
+    }
+    .past-meetings > summary h2 {
+      display: inline;
+    }
+    .past-meetings-toggle::after {
+      content: "+";
+      font-weight: normal;
+    }
+    .past-meetings[open] > summary .past-meetings-toggle::after {
+      content: "−";
     }
     .site-footer {
       margin-top: 2.5rem;
@@ -158,7 +173,8 @@
     </li>
   </ol>
 
-  <h2>Past meetings</h2>
+  <details class="past-meetings">
+    <summary><h2>Past meetings <span class="past-meetings-toggle" aria-hidden="true"></span></h2></summary>
   <ol reversed>
     <li>
   			<strong>4 November 2026, Nottingham</strong>
@@ -971,6 +987,8 @@
       <a href="photos/group-photo-1.png">Group photo</a>
     </li>
   </ol>
+
+  </details>
 
   <footer class="site-footer">
     <hr>
